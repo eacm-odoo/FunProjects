@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pos_pos_form" model="ir.ui.view">
+        <field name="name">pos.order.form.corporate.program</field>
+        <field name="model">pos.order</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_pos_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='order_customer_details']/field[@name='partner_id']" position="after">
+                <field name="currency_id" invisible="1"/>
+                <field name="corporate_program_id" invisible="not corporate_member_id"/>
+                <field name="corporate_member_id" invisible="not corporate_member_id"/>
+                <field name="corporate_amount" invisible="not corporate_member_id"/>
+                <field name="corporate_over_allowance" invisible="not corporate_over_allowance"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_pos_order_tree" model="ir.ui.view">
+        <field name="name">pos.order.list.corporate.program</field>
+        <field name="model">pos.order</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_order_tree"/>
+        <field name="arch" type="xml">
+            <field name="partner_id" position="after">
+                <field name="corporate_employee_id" optional="hide"/>
+                <field name="corporate_amount" sum="Covered by program" optional="hide"/>
+                <field name="corporate_over_allowance" optional="hide"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_pos_order_filter" model="ir.ui.view">
+        <field name="name">pos.order.search.corporate.program</field>
+        <field name="model">pos.order</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_order_filter"/>
+        <field name="arch" type="xml">
+            <field name="partner_id" position="after">
+                <field name="corporate_program_id"/>
+                <field name="corporate_employee_id"/>
+            </field>
+            <filter name="cancelled" position="after">
+                <separator/>
+                <filter string="Corporate Program" name="corporate" domain="[('corporate_member_id', '!=', False)]"/>
+                <filter string="Over Allowance" name="corporate_over_allowance" domain="[('corporate_over_allowance', '=', True)]"/>
+            </filter>
+            <filter name="customer" position="after">
+                <filter string="Corporate Program" name="corporate_program" context="{'group_by': 'corporate_program_id'}"/>
+                <filter string="Employee" name="corporate_employee" context="{'group_by': 'corporate_employee_id'}"/>
+            </filter>
+        </field>
+    </record>
+</odoo>

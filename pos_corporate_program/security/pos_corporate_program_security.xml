@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="pos_corporate_program_rule_company" model="ir.rule">
+        <field name="name">POS Corporate Program: multi-company</field>
+        <field name="model_id" ref="model_pos_corporate_program"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="pos_corporate_program_member_rule_company" model="ir.rule">
+        <field name="name">POS Corporate Program Employee: multi-company</field>
+        <field name="model_id" ref="model_pos_corporate_program_member"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

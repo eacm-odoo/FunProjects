@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Corporate customer and its employees -->
+    <record id="partner_atlas_logistics" model="res.partner">
+        <field name="name">Atlas Logistics</field>
+        <field name="is_company" eval="True"/>
+        <field name="email">accounts@atlas-logistics.example.com</field>
+    </record>
+    <record id="partner_atlas_ana" model="res.partner">
+        <field name="name">Ana Torres</field>
+        <field name="parent_id" ref="partner_atlas_logistics"/>
+    </record>
+    <record id="partner_atlas_ben" model="res.partner">
+        <field name="name">Ben Carter</field>
+        <field name="parent_id" ref="partner_atlas_logistics"/>
+    </record>
+    <record id="partner_atlas_chloe" model="res.partner">
+        <field name="name">Chloe Martin</field>
+        <field name="parent_id" ref="partner_atlas_logistics"/>
+    </record>
+
+    <!-- Shoes: three safety models under the program, one casual model outside it -->
+    <record id="product_steel_toe_boot" model="product.template">
+        <field name="name">Steel Toe Work Boot</field>
+        <field name="default_code">SAFE-BOOT-01</field>
+        <field name="list_price">170.0</field>
+        <field name="available_in_pos" eval="True"/>
+    </record>
+    <record id="product_composite_toe_shoe" model="product.template">
+        <field name="name">Composite Toe Safety Shoe</field>
+        <field name="default_code">SAFE-SHOE-02</field>
+        <field name="list_price">140.0</field>
+        <field name="available_in_pos" eval="True"/>
+    </record>
+    <record id="product_waterproof_safety_boot" model="product.template">
+        <field name="name">Waterproof Safety Boot</field>
+        <field name="default_code">SAFE-BOOT-03</field>
+        <field name="list_price">210.0</field>
+        <field name="available_in_pos" eval="True"/>
+    </record>
+    <record id="product_canvas_sneaker" model="product.template">
+        <field name="name">Canvas Sneaker</field>
+        <field name="default_code">CASUAL-01</field>
+        <field name="list_price">80.0</field>
+        <field name="available_in_pos" eval="True"/>
+    </record>
+
+    <!-- Negotiated prices -->
+    <record id="pricelist_atlas_logistics" model="product.pricelist">
+        <field name="name">Atlas Logistics program</field>
+    </record>
+    <record id="pricelist_item_atlas_steel_toe_boot" model="product.pricelist.item">
+        <field name="pricelist_id" ref="pricelist_atlas_logistics"/>
+        <field name="applied_on">1_product</field>
+        <field name="product_tmpl_id" ref="product_steel_toe_boot"/>
+        <field name="compute_price">fixed</field>
+        <field name="fixed_price">150.0</field>
+    </record>
+    <record id="pricelist_item_atlas_composite_toe_shoe" model="product.pricelist.item">
+        <field name="pricelist_id" ref="pricelist_atlas_logistics"/>
+        <field name="applied_on">1_product</field>
+        <field name="product_tmpl_id" ref="product_composite_toe_shoe"/>
+        <field name="compute_price">fixed</field>
+        <field name="fixed_price">125.0</field>
+    </record>
+    <record id="pricelist_item_atlas_waterproof_safety_boot" model="product.pricelist.item">
+        <field name="pricelist_id" ref="pricelist_atlas_logistics"/>
+        <field name="applied_on">1_product</field>
+        <field name="product_tmpl_id" ref="product_waterproof_safety_boot"/>
+        <field name="compute_price">fixed</field>
+        <field name="fixed_price">190.0</field>
+    </record>
+
+    <!-- Customer Account method that records what the program covers.
+         It still has to be enabled in the shop's payment methods. -->
+    <record id="payment_method_corporate_account" model="pos.payment.method">
+        <field name="name">Corporate Account</field>
+        <field name="type">pay_later</field>
+    </record>
+
+    <record id="program_atlas_logistics" model="pos.corporate.program">
+        <field name="name">Atlas Logistics safety footwear</field>
+        <field name="partner_id" ref="partner_atlas_logistics"/>
+        <field name="allowance_amount">500.0</field>
+        <field name="period">quarter</field>
+        <field name="payment_method_id" ref="payment_method_corporate_account"/>
+        <field name="pricelist_id" ref="pricelist_atlas_logistics"/>
+        <field name="product_tmpl_ids" eval="[Command.set([
+            ref('product_steel_toe_boot'),
+            ref('product_composite_toe_shoe'),
+            ref('product_waterproof_safety_boot'),
+        ])]"/>
+    </record>
+    <record id="program_atlas_member_ana" model="pos.corporate.program.member">
+        <field name="program_id" ref="program_atlas_logistics"/>
+        <field name="partner_id" ref="partner_atlas_ana"/>
+        <field name="code">AT-1001</field>
+    </record>
+    <record id="program_atlas_member_ben" model="pos.corporate.program.member">
+        <field name="program_id" ref="program_atlas_logistics"/>
+        <field name="partner_id" ref="partner_atlas_ben"/>
+        <field name="code">AT-1002</field>
+    </record>
+    <record id="program_atlas_member_chloe" model="pos.corporate.program.member">
+        <field name="program_id" ref="program_atlas_logistics"/>
+        <field name="partner_id" ref="partner_atlas_chloe"/>
+        <field name="code">AT-1003</field>
+    </record>
+</odoo>
