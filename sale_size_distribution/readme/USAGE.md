@@ -10,5 +10,6 @@
 The composition can be shown on the order lines through the optional columns
 of the lines.
 
-Demo data: the quotation of the customer "Acme Corporation" holds two styles,
-Classic Shorts (S to XL) and Tailored Shorts (30 to 38).
+Demo data: two styles, Classic Shorts (S to XL) and Tailored Shorts (30 to
+38), a quotation for "Acme Corporation" with both, and a confirmed order for
+"Azure Interior" whose delivery holds one move per size and color.

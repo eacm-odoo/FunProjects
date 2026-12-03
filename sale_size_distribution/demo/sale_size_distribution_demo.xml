@@ -407,4 +407,182 @@
         />
         <field name="product_uom_qty">20</field>
     </record>
+
+    <!-- Confirmed order: its delivery holds one move per size and color -->
+    <record id="sale_order_size_distribution_confirmed" model="sale.order">
+        <field name="partner_id" ref="base.res_partner_12"/>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="client_order_ref">Winter restock</field>
+    </record>
+    <record id="sale_order_confirmed_line_classic_shorts_black_s" model="sale.order.line">
+        <field name="order_id" ref="sale_order_size_distribution_confirmed"/>
+        <field
+            name="product_id"
+            model="product.product"
+            search="[
+                ('product_tmpl_id', '=', ref('product_template_classic_shorts')),
+                ('product_template_attribute_value_ids.product_attribute_value_id', '=', ref('product.pav_size_s')),
+                ('product_template_attribute_value_ids.product_attribute_value_id', '=', ref('product.pav_color_black')),
+            ]"
+        />
+        <field name="product_uom_qty">20</field>
+    </record>
+    <record id="sale_order_confirmed_line_classic_shorts_black_m" model="sale.order.line">
+        <field name="order_id" ref="sale_order_size_distribution_confirmed"/>
+        <field
+            name="product_id"
+            model="product.product"
+            search="[
+                ('product_tmpl_id', '=', ref('product_template_classic_shorts')),
+                ('product_template_attribute_value_ids.product_attribute_value_id', '=', ref('product.pav_size_m')),
+                ('product_template_attribute_value_ids.product_attribute_value_id', '=', ref('product.pav_color_black')),
+            ]"
+        />
+        <field name="product_uom_qty">30</field>
+    </record>
+    <record id="sale_order_confirmed_line_classic_shorts_black_l" model="sale.order.line">
+        <field name="order_id" ref="sale_order_size_distribution_confirmed"/>
+        <field
+            name="product_id"
+            model="product.product"
+            search="[
+                ('product_tmpl_id', '=', ref('product_template_classic_shorts')),
+                ('product_template_attribute_value_ids.product_attribute_value_id', '=', ref('product.pav_size_l')),
+                ('product_template_attribute_value_ids.product_attribute_value_id', '=', ref('product.pav_color_black')),
+            ]"
+        />
+        <field name="product_uom_qty">30</field>
+    </record>
+    <record id="sale_order_confirmed_line_classic_shorts_black_xl" model="sale.order.line">
+        <field name="order_id" ref="sale_order_size_distribution_confirmed"/>
+        <field
+            name="product_id"
+            model="product.product"
+            search="[
+                ('product_tmpl_id', '=', ref('product_template_classic_shorts')),
+                ('product_template_attribute_value_ids.product_attribute_value_id', '=', ref('product.pav_size_xl')),
+                ('product_template_attribute_value_ids.product_attribute_value_id', '=', ref('product.pav_color_black')),
+            ]"
+        />
+        <field name="product_uom_qty">20</field>
+    </record>
+    <record id="sale_order_confirmed_line_classic_shorts_navy_s" model="sale.order.line">
+        <field name="order_id" ref="sale_order_size_distribution_confirmed"/>
+        <field
+            name="product_id"
+            model="product.product"
+            search="[
+                ('product_tmpl_id', '=', ref('product_template_classic_shorts')),
+                ('product_template_attribute_value_ids.product_attribute_value_id', '=', ref('product.pav_size_s')),
+                ('product_template_attribute_value_ids.product_attribute_value_id', '=', ref('product.pav_color_navy')),
+            ]"
+        />
+        <field name="product_uom_qty">10</field>
+    </record>
+    <record id="sale_order_confirmed_line_classic_shorts_navy_m" model="sale.order.line">
+        <field name="order_id" ref="sale_order_size_distribution_confirmed"/>
+        <field
+            name="product_id"
+            model="product.product"
+            search="[
+                ('product_tmpl_id', '=', ref('product_template_classic_shorts')),
+                ('product_template_attribute_value_ids.product_attribute_value_id', '=', ref('product.pav_size_m')),
+                ('product_template_attribute_value_ids.product_attribute_value_id', '=', ref('product.pav_color_navy')),
+            ]"
+        />
+        <field name="product_uom_qty">15</field>
+    </record>
+    <record id="sale_order_confirmed_line_classic_shorts_navy_l" model="sale.order.line">
+        <field name="order_id" ref="sale_order_size_distribution_confirmed"/>
+        <field
+            name="product_id"
+            model="product.product"
+            search="[
+                ('product_tmpl_id', '=', ref('product_template_classic_shorts')),
+                ('product_template_attribute_value_ids.product_attribute_value_id', '=', ref('product.pav_size_l')),
+                ('product_template_attribute_value_ids.product_attribute_value_id', '=', ref('product.pav_color_navy')),
+            ]"
+        />
+        <field name="product_uom_qty">15</field>
+    </record>
+    <record id="sale_order_confirmed_line_classic_shorts_navy_xl" model="sale.order.line">
+        <field name="order_id" ref="sale_order_size_distribution_confirmed"/>
+        <field
+            name="product_id"
+            model="product.product"
+            search="[
+                ('product_tmpl_id', '=', ref('product_template_classic_shorts')),
+                ('product_template_attribute_value_ids.product_attribute_value_id', '=', ref('product.pav_size_xl')),
+                ('product_template_attribute_value_ids.product_attribute_value_id', '=', ref('product.pav_color_navy')),
+            ]"
+        />
+        <field name="product_uom_qty">10</field>
+    </record>
+    <record id="sale_order_confirmed_line_tailored_shorts_navy_30" model="sale.order.line">
+        <field name="order_id" ref="sale_order_size_distribution_confirmed"/>
+        <field
+            name="product_id"
+            model="product.product"
+            search="[
+                ('product_tmpl_id', '=', ref('product_template_tailored_shorts')),
+                ('product_template_attribute_value_ids.product_attribute_value_id', '=', ref('product_attribute_value_size_30')),
+                ('product_template_attribute_value_ids.product_attribute_value_id', '=', ref('product.pav_color_navy')),
+            ]"
+        />
+        <field name="product_uom_qty">10</field>
+    </record>
+    <record id="sale_order_confirmed_line_tailored_shorts_navy_32" model="sale.order.line">
+        <field name="order_id" ref="sale_order_size_distribution_confirmed"/>
+        <field
+            name="product_id"
+            model="product.product"
+            search="[
+                ('product_tmpl_id', '=', ref('product_template_tailored_shorts')),
+                ('product_template_attribute_value_ids.product_attribute_value_id', '=', ref('product_attribute_value_size_32')),
+                ('product_template_attribute_value_ids.product_attribute_value_id', '=', ref('product.pav_color_navy')),
+            ]"
+        />
+        <field name="product_uom_qty">20</field>
+    </record>
+    <record id="sale_order_confirmed_line_tailored_shorts_navy_34" model="sale.order.line">
+        <field name="order_id" ref="sale_order_size_distribution_confirmed"/>
+        <field
+            name="product_id"
+            model="product.product"
+            search="[
+                ('product_tmpl_id', '=', ref('product_template_tailored_shorts')),
+                ('product_template_attribute_value_ids.product_attribute_value_id', '=', ref('product_attribute_value_size_34')),
+                ('product_template_attribute_value_ids.product_attribute_value_id', '=', ref('product.pav_color_navy')),
+            ]"
+        />
+        <field name="product_uom_qty">30</field>
+    </record>
+    <record id="sale_order_confirmed_line_tailored_shorts_navy_36" model="sale.order.line">
+        <field name="order_id" ref="sale_order_size_distribution_confirmed"/>
+        <field
+            name="product_id"
+            model="product.product"
+            search="[
+                ('product_tmpl_id', '=', ref('product_template_tailored_shorts')),
+                ('product_template_attribute_value_ids.product_attribute_value_id', '=', ref('product_attribute_value_size_36')),
+                ('product_template_attribute_value_ids.product_attribute_value_id', '=', ref('product.pav_color_navy')),
+            ]"
+        />
+        <field name="product_uom_qty">20</field>
+    </record>
+    <record id="sale_order_confirmed_line_tailored_shorts_navy_38" model="sale.order.line">
+        <field name="order_id" ref="sale_order_size_distribution_confirmed"/>
+        <field
+            name="product_id"
+            model="product.product"
+            search="[
+                ('product_tmpl_id', '=', ref('product_template_tailored_shorts')),
+                ('product_template_attribute_value_ids.product_attribute_value_id', '=', ref('product_attribute_value_size_38')),
+                ('product_template_attribute_value_ids.product_attribute_value_id', '=', ref('product.pav_color_navy')),
+            ]"
+        />
+        <field name="product_uom_qty">10</field>
+    </record>
+
+    <function model="sale.order" name="action_confirm" eval="[[ref('sale_order_size_distribution_confirmed')]]"/>
 </odoo>
