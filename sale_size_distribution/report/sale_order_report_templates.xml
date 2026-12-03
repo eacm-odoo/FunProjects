@@ -1,0 +1,114 @@
+<odoo>
+    <template id="report_saleorder_document" inherit_id="sale.report_saleorder_document">
+        <xpath expr="//t[@t-set='lines_to_report']" position="attributes">
+            <attribute name="t-value">doc._get_order_lines_to_report() - doc._get_size_distribution_lines()</attribute>
+        </xpath>
+        <xpath expr="//t[@t-call='product_matrix.matrix']" position="replace">
+            <t t-call="sale_size_distribution.size_distribution_tables"/>
+        </xpath>
+        <xpath expr="//table[hasclass('o_main_table')]" position="attributes">
+            <attribute name="t-if">lines_to_report</attribute>
+        </xpath>
+    </template>
+
+    <template id="size_distribution_tables">
+        <t t-set="size_tables" t-value="doc._get_size_distribution_tables()"/>
+        <div t-if="size_tables" name="size_distribution">
+            <t t-foreach="size_tables" t-as="size_table">
+                <t t-set="product_template" t-value="size_table['product_template']"/>
+                <div class="mt-3 mb-1" name="size_distribution_product">
+                    <strong t-field="product_template.name">Classic Shorts</strong>
+                    <span t-if="product_template.style_code" class="ms-3">
+                        Style: <span t-field="product_template.style_code">CS-1001</span>
+                    </span>
+                    <span t-if="product_template.composition_id" class="ms-3">
+                        Composition: <span t-field="product_template.composition_id.name">100% Polyester</span>
+                    </span>
+                </div>
+                <table class="table table-sm table-bordered o_size_distribution_table">
+                    <thead>
+                        <tr>
+                            <th rowspan="2" class="text-start align-middle">
+                                <span t-out="size_table['row_label']">Color</span>
+                            </th>
+                            <th t-att-colspan="len(size_table['sizes'])" class="text-center">
+                                <span t-out="size_table['size_label']">Size</span>
+                            </th>
+                            <th rowspan="2" class="text-end align-middle">Quantity</th>
+                            <th rowspan="2" class="text-end align-middle">Unit Price</th>
+                            <th rowspan="2" class="text-end align-middle">Amount</th>
+                        </tr>
+                        <tr>
+                            <th t-foreach="size_table['sizes']" t-as="size_name" class="text-center">
+                                <span t-out="size_name">M</span>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="size_table['rows']" t-as="size_row">
+                            <td class="text-start">
+                                <span t-out="size_row['name']">Black</span>
+                            </td>
+                            <td t-foreach="size_row['quantities']" t-as="size_quantity" class="text-end">
+                                <span
+                                    t-if="size_quantity"
+                                    t-out="size_quantity"
+                                    t-options="{'widget': 'float', 'min_precision': 0}"
+                                >300</span>
+                            </td>
+                            <td class="text-end">
+                                <span
+                                    t-out="size_row['quantity']"
+                                    t-options="{'widget': 'float', 'min_precision': 0}"
+                                >1,000</span>
+                            </td>
+                            <td class="text-end">
+                                <span
+                                    t-out="size_row['price_unit']"
+                                    t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"
+                                >12.50</span>
+                            </td>
+                            <td class="text-end">
+                                <span
+                                    t-out="size_row['amount']"
+                                    t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"
+                                >12,500.00</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr class="fw-bold">
+                            <td class="text-start">Total</td>
+                            <td t-foreach="size_table['size_quantities']" t-as="size_quantity" class="text-end">
+                                <span
+                                    t-out="size_quantity"
+                                    t-options="{'widget': 'float', 'min_precision': 0}"
+                                >500</span>
+                            </td>
+                            <td class="text-end">
+                                <span
+                                    t-out="size_table['quantity']"
+                                    t-options="{'widget': 'float', 'min_precision': 0}"
+                                >2,300</span>
+                            </td>
+                            <td/>
+                            <td class="text-end">
+                                <span
+                                    t-out="size_table['amount']"
+                                    t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"
+                                >28,750.00</span>
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </t>
+            <p t-if="len(size_tables) &gt; 1" class="text-end fw-bold" name="size_distribution_total_quantity">
+                Total quantity:
+                <span
+                    t-out="sum(table['quantity'] for table in size_tables)"
+                    t-options="{'widget': 'float', 'min_precision': 0}"
+                >2,750</span>
+            </p>
+        </div>
+    </template>
+</odoo>
