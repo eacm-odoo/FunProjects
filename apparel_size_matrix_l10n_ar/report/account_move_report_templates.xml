@@ -1,7 +1,11 @@
 <odoo>
-    <!-- The taxes column of the matrix is titled as in the lines table of the report. -->
+    <!--
+        The taxes column of the matrix is titled as in the lines table of the report.
+        Set before the call: the table sees the variables of the document, while the
+        content of a t-call is only rendered where the called template outputs it.
+    -->
     <template id="report_invoice_document" inherit_id="l10n_ar.report_invoice_document">
-        <xpath expr="//t[@t-call='apparel_size_matrix.size_matrix_table']" position="inside">
+        <xpath expr="//t[@t-call='apparel_size_matrix.size_matrix_table']" position="before">
             <t t-if="o.company_id.country_id.code == 'AR'" t-set="taxes_title">% VAT</t>
         </xpath>
     </template>
