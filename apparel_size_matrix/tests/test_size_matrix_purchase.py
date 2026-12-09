@@ -247,7 +247,11 @@ class TestSizeMatrixPurchase(ProductCommon):
     def test_quotation_sells_only_goods(self):
         """No quotation without a customer; a section or a product that is not sold
         stays out of it."""
-        hanger = self.env["product.product"].create({"name": "Test Hanger", "sale_ok": False})
+        # Set up by a product manager: a buyer cannot create products.
+        hanger = self.env["product.product"].sudo().create({
+            "name": "Test Hanger",
+            "sale_ok": False,
+        })
         self._quantity(self.size_s, 12.0)
         self.order.order_line = [
             Command.create({
