@@ -9,11 +9,12 @@
             <attribute name="t-value">doc._get_order_lines_to_report() - doc._get_size_matrix_report_lines()</attribute>
         </xpath>
         <xpath expr="//table[hasclass('o_main_table')]" position="before">
-            <t t-call="apparel_size_matrix.size_matrix_table">
-                <t t-set="size_matrix" t-value="doc._get_size_matrix_report()"/>
-                <t t-set="currency" t-value="doc.currency_id"/>
-                <t t-set="show_prices" t-value="True"/>
-            </t>
+            <t
+                t-call="apparel_size_matrix.size_matrix_table"
+                size_matrix="doc._get_size_matrix_report()"
+                currency="doc.currency_id"
+                show_prices="True"
+            />
         </xpath>
         <xpath expr="//table[hasclass('o_main_table')]" position="attributes">
             <attribute name="t-if">lines_to_report</attribute>

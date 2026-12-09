@@ -12,11 +12,12 @@
             <attribute name="t-value">o._get_move_lines_to_report() - o._get_size_matrix_report_lines()</attribute>
         </xpath>
         <xpath expr="//table[@name='invoice_line_table']/.." position="before">
-            <t t-call="apparel_size_matrix.size_matrix_table">
-                <t t-set="size_matrix" t-value="o._get_size_matrix_report()"/>
-                <t t-set="currency" t-value="o.currency_id"/>
-                <t t-set="show_prices" t-value="True"/>
-            </t>
+            <t
+                t-call="apparel_size_matrix.size_matrix_table"
+                size_matrix="o._get_size_matrix_report()"
+                currency="o.currency_id"
+                show_prices="True"
+            />
         </xpath>
         <xpath expr="//table[@name='invoice_line_table']" position="attributes">
             <attribute name="t-if">lines_to_report</attribute>

@@ -162,7 +162,8 @@ class TestSizeMatrixAccount(AccountTestInvoicingCommon):
         line = new_invoice.invoice_line_ids
         self.assertEqual(line.product_id.product_tmpl_id, self.shorts)
         self.assertEqual(line.price_unit, 10.0)
-        self.assertEqual(line.tax_ids, self.tax_sale_a)
+        # The taxes of a new line are new records too: compare their origin.
+        self.assertEqual(line.tax_ids._origin, self.tax_sale_a)
         self.assertFalse(invoice.invoice_line_ids)
 
     def test_journal_entry_has_no_matrix(self):

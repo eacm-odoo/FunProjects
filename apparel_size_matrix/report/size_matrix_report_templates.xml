@@ -2,8 +2,9 @@
     <!--
         Size matrix of a document, as the PDF reports print it.
         Expects `size_matrix` (a result of `_get_size_matrix_report_values`),
-        `currency` and `show_prices` (False on requests for quotation); takes an
-        optional `taxes_title` for the header of the taxes column.
+        `currency` and `show_prices` (False on requests for quotation), given as
+        attributes of the t-call: its content is not rendered before the call.
+        Takes an optional `taxes_title` for the header of the taxes column.
     -->
     <template id="size_matrix_table">
         <t t-set="size_column_count" t-value="size_matrix['size_column_count']"/>
