@@ -141,6 +141,8 @@ class TestSizeMatrixPurchase(ProductCommon):
         )
         self.assertEqual(len(self.order.order_line.product_id), 2)
 
+        # As in a new request: the lines of the customer quotation are not cached.
+        self.env.invalidate_all()
         self._quantity(self.size_m, 0.0)
         self.assertEqual(len(self.order.order_line), 2)
         self.assertEqual(sorted(self.order.order_line.mapped("product_qty")), [0.0, 12.0])

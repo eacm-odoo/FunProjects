@@ -13,6 +13,13 @@ class PurchaseOrderLine(models.Model):
             ]
         return values
 
+    def _prepare_stock_moves(self, picking=False):
+        # The customer quotation links goods to sale lines, which sale_purchase_stock
+        # reads here for every receipt move, while a buyer may have no right to read sales.
+        if self.sale_line_id and not self.sale_line_id.has_access("read"):
+            return super(PurchaseOrderLine, self.sudo())._prepare_stock_moves(picking=picking)
+        return super()._prepare_stock_moves(picking=picking)
+
     def _prepare_customer_quotation_line_values(self):
         """Return the values of the sales line selling this line to the customer: the
         same variant, compositions and quantity, at the price of the customer."""

@@ -31,7 +31,7 @@ quantity, unit price and amount of each row.
 """,
     "author": "Odoo Development Services",
     "license": "LGPL-3",
-    "depends": ["purchase_stock", "sale_purchase", "sale_stock", "stock_delivery"],
+    "depends": ["sale_purchase_stock", "stock_delivery"],
     "data": [
         "security/ir.access.csv",
         "data/product_attribute_data.xml",
