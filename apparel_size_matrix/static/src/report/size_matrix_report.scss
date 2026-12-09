@@ -1,0 +1,62 @@
+// Dense on purpose: apparel documents carry many styles and sizes per page.
+.o_size_matrix_report {
+    font-size: 0.85em;
+
+    th,
+    td {
+        padding: 0.15rem 0.3rem;
+        vertical-align: top;
+    }
+
+    thead th {
+        border-bottom: 1px solid #495057;
+    }
+
+    .o_size_matrix_report_style {
+        border-top: 1px solid #adb5bd;
+    }
+
+    td[name="td_scale"],
+    .o_size_matrix_report_size {
+        background-color: #f1f3f5;
+    }
+
+    .o_size_matrix_report_image {
+        max-width: 1.5cm;
+        max-height: 1.5cm;
+    }
+
+    .o_size_matrix_report_total td {
+        border-top: 1px solid #495057;
+    }
+}
+
+// Invoices and bills printed dense, at the client's request: the same content with
+// less room between the sections and around the rows.
+.o_apparel_compact_document {
+    #informations {
+        margin-bottom: 0.5rem !important;
+    }
+
+    .o_main_table,
+    .o_total_table {
+        th,
+        td {
+            padding-top: 0.15rem;
+            padding-bottom: 0.15rem;
+        }
+    }
+
+    #payment_term {
+        margin-top: 0.5rem !important;
+    }
+
+    .mb-3,
+    .mb-4 {
+        margin-bottom: 0.5rem !important;
+    }
+
+    p {
+        margin-bottom: 0.25rem;
+    }
+}

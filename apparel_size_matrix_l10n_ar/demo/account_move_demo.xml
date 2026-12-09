@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- The styles also carry the VAT 21% of the Argentinian demo company -->
+    <function model="product.template" name="write">
+        <value eval="[
+            ref('apparel_size_matrix.product_template_classic_shorts'),
+            ref('apparel_size_matrix.product_template_tailored_trousers'),
+            ref('apparel_size_matrix.product_template_knit_scarf'),
+        ]"/>
+        <value eval="{'taxes_id': [Command.link(ref('account.%s_ri_tax_vat_21_ventas' % ref('base.company_ri')))]}"/>
+    </function>
+
+    <!-- Invoice A to a registered VAT taxpayer: matrix prices without VAT, the rate under "% VAT" -->
+    <record id="account_move_size_matrix_invoice_a" model="account.move" context="{'allowed_company_ids': [ref('base.company_ri')]}">
+        <field name="move_type">out_invoice</field>
+        <field name="journal_id" eval="ref('account.%s_sale' % ref('base.company_ri'))"/>
+        <field name="partner_id" ref="l10n_ar.res_partner_adhoc"/>
+        <field name="ref">Classic Shorts sample</field>
+    </record>
+    <function model="account.move" name="_apply_size_matrix_changes" context="{'allowed_company_ids': [ref('base.company_ri')]}">
+        <value eval="[ref('account_move_size_matrix_invoice_a')]"/>
+        <value eval="[
+            {'op': 'set_quantity', 'product_template_id': ref('apparel_size_matrix.product_template_classic_shorts'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_black'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_polyester')], 'size_id': ref('apparel_size_matrix.product_attribute_value_size_s'), 'quantity': 10},
+            {'op': 'set_quantity', 'product_template_id': ref('apparel_size_matrix.product_template_classic_shorts'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_black'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_polyester')], 'size_id': ref('apparel_size_matrix.product_attribute_value_size_m'), 'quantity': 20},
+            {'op': 'set_quantity', 'product_template_id': ref('apparel_size_matrix.product_template_classic_shorts'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_black'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_polyester')], 'size_id': ref('apparel_size_matrix.product_attribute_value_size_l'), 'quantity': 10},
+            {'op': 'set_quantity', 'product_template_id': ref('apparel_size_matrix.product_template_classic_shorts'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_navy'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_polyester')], 'size_id': ref('apparel_size_matrix.product_attribute_value_size_s'), 'quantity': 5},
+            {'op': 'set_quantity', 'product_template_id': ref('apparel_size_matrix.product_template_classic_shorts'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_navy'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_polyester')], 'size_id': ref('apparel_size_matrix.product_attribute_value_size_m'), 'quantity': 10},
+            {'op': 'set_quantity', 'product_template_id': ref('apparel_size_matrix.product_template_classic_shorts'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_navy'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_polyester')], 'size_id': ref('apparel_size_matrix.product_attribute_value_size_l'), 'quantity': 5},
+        ]"/>
+    </function>
+
+    <!-- Invoice B to an end consumer: matrix prices VAT included, without taxes column -->
+    <record id="account_move_size_matrix_invoice_b" model="account.move" context="{'allowed_company_ids': [ref('base.company_ri')]}">
+        <field name="move_type">out_invoice</field>
+        <field name="journal_id" eval="ref('account.%s_sale' % ref('base.company_ri'))"/>
+        <field name="partner_id" ref="l10n_ar.par_cfa"/>
+        <field name="ref">Knit Scarf sample</field>
+    </record>
+    <function model="account.move" name="_apply_size_matrix_changes" context="{'allowed_company_ids': [ref('base.company_ri')]}">
+        <value eval="[ref('account_move_size_matrix_invoice_b')]"/>
+        <value eval="[
+            {'op': 'set_quantity', 'product_template_id': ref('apparel_size_matrix.product_template_knit_scarf'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_burgundy'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_acrylic')], 'size_id': ref('apparel_size_matrix.product_attribute_value_size_u'), 'quantity': 2},
+            {'op': 'set_quantity', 'product_template_id': ref('apparel_size_matrix.product_template_knit_scarf'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_black'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_acrylic')], 'size_id': ref('apparel_size_matrix.product_attribute_value_size_u'), 'quantity': 1},
+        ]"/>
+    </function>
+</odoo>

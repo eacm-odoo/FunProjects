@@ -1,0 +1,46 @@
+<odoo>
+    <record id="product_template_form_view" model="ir.ui.view">
+        <field name="name">product.template.common.form.inherit.apparel.size.matrix</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <field name="product_tag_ids" position="after">
+                <field name="style_code"/>
+                <field name="size_scale_id" groups="product.group_product_variant"/>
+            </field>
+            <group name="sale" position="after">
+                <group string="Customer Codes" name="customer_codes">
+                    <field name="customer_code_ids" nolabel="1" colspan="2">
+                        <list editable="bottom">
+                            <field name="partner_id"/>
+                            <field name="code"/>
+                        </list>
+                    </field>
+                </group>
+            </group>
+        </field>
+    </record>
+
+    <!-- The HS code of a style is shared by its variants: show it whatever their number. -->
+    <record id="product_template_hs_code" model="ir.ui.view">
+        <field name="name">product.template.form.hs_code.inherit.apparel.size.matrix</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="stock_delivery.product_template_hs_code"/>
+        <field name="arch" type="xml">
+            <field name="hs_code" position="attributes">
+                <attribute name="invisible"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="product_template_search_view" model="ir.ui.view">
+        <field name="name">product.template.search.inherit.apparel.size.matrix</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_search_view"/>
+        <field name="arch" type="xml">
+            <field name="product_tag_ids" position="after">
+                <field name="style_code"/>
+            </field>
+        </field>
+    </record>
+</odoo>

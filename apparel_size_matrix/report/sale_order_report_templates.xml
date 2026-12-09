@@ -1,0 +1,22 @@
+<odoo>
+    <!-- Quotation, sales order and pro-forma invoice: they all print this document. -->
+    <template id="report_saleorder_document" inherit_id="sale.report_saleorder_document">
+        <!--
+            The lines of the matrix leave the standard table, which is kept (even
+            empty) so that the other extensions of the report still find it.
+        -->
+        <xpath expr="//t[@t-set='lines_to_report']" position="attributes">
+            <attribute name="t-value">doc._get_order_lines_to_report() - doc._get_size_matrix_report_lines()</attribute>
+        </xpath>
+        <xpath expr="//table[hasclass('o_main_table')]" position="before">
+            <t t-call="apparel_size_matrix.size_matrix_table">
+                <t t-set="size_matrix" t-value="doc._get_size_matrix_report()"/>
+                <t t-set="currency" t-value="doc.currency_id"/>
+                <t t-set="show_prices" t-value="True"/>
+            </t>
+        </xpath>
+        <xpath expr="//table[hasclass('o_main_table')]" position="attributes">
+            <attribute name="t-if">lines_to_report</attribute>
+        </xpath>
+    </template>
+</odoo>

@@ -1,0 +1,15 @@
+<odoo>
+    <menuitem
+        id="product_size_scale_menu"
+        action="product_size_scale_action"
+        parent="sale.product_menu_catalog"
+        groups="product.group_product_variant"
+        sequence="31"
+    />
+    <menuitem
+        id="product_customer_code_menu"
+        action="product_customer_code_action"
+        parent="sale.product_menu_catalog"
+        sequence="37"
+    />
+</odoo>

@@ -1,0 +1,146 @@
+<odoo>
+    <!--
+        Size matrix of a document, as the PDF reports print it.
+        Expects `size_matrix` (a result of `_get_size_matrix_report_values`),
+        `currency` and `show_prices` (False on requests for quotation); takes an
+        optional `taxes_title` for the header of the taxes column.
+    -->
+    <template id="size_matrix_table">
+        <t t-set="size_column_count" t-value="size_matrix['size_column_count']"/>
+        <table
+            t-if="size_matrix['styles']"
+            class="table table-sm table-borderless o_size_matrix_report"
+            name="size_matrix_table"
+        >
+            <thead>
+                <tr>
+                    <th name="th_product" class="text-start">Product</th>
+                    <th t-if="size_matrix['show_images']" name="th_image">Image</th>
+                    <th name="th_customer_code" class="text-start">Customer Code</th>
+                    <th t-if="size_matrix['show_hs_codes']" name="th_hs_code" class="text-start">HS Code</th>
+                    <th name="th_composition" class="text-start">Composition</th>
+                    <th name="th_color" class="text-start">Color</th>
+                    <th name="th_sizes" class="text-center" t-att-colspan="size_column_count">Size</th>
+                    <th name="th_quantity" class="text-end">Qty</th>
+                    <t t-if="show_prices">
+                        <th name="th_price_unit" class="text-end">Unit Price</th>
+                        <th t-if="size_matrix['show_taxes']" name="th_taxes" class="text-start">
+                            <span t-if="taxes_title" t-out="taxes_title">% VAT</span>
+                            <span t-else="">Taxes</span>
+                        </th>
+                        <th name="th_amount" class="text-end">Amount</th>
+                    </t>
+                </tr>
+            </thead>
+            <tbody
+                t-foreach="size_matrix['styles']"
+                t-as="style"
+                class="o_size_matrix_report_style"
+            >
+                <t t-set="product_template" t-value="style['product_template']"/>
+                <t t-set="style_rowspan" t-value="len(style['rows']) + 1"/>
+                <t t-set="padding_cells" t-value="range(size_column_count - len(style['sizes']))"/>
+                <tr class="o_size_matrix_report_scale">
+                    <td name="td_product" class="text-start" t-att-rowspan="style_rowspan">
+                        <strong t-out="style['name']">Classic Shorts</strong>
+                        <div t-if="style['description']" class="text-muted">
+                            <span t-out="style['description']">Shorts for men</span>
+                        </div>
+                        <div t-if="style['style_code']">
+                            Style code: <span t-out="style['style_code']">CS-1001</span>
+                        </div>
+                    </td>
+                    <td t-if="size_matrix['show_images']" name="td_image" t-att-rowspan="style_rowspan">
+                        <img
+                            t-if="product_template.image_128"
+                            t-att-src="image_data_uri(product_template.image_128)"
+                            class="o_size_matrix_report_image"
+                            alt="Product image"
+                        />
+                    </td>
+                    <td name="td_customer_code" class="text-start" t-att-rowspan="style_rowspan">
+                        <span t-out="style['customer_code']">AC-100</span>
+                    </td>
+                    <td
+                        t-if="size_matrix['show_hs_codes']"
+                        name="td_hs_code"
+                        class="text-start"
+                        t-att-rowspan="style_rowspan"
+                    >
+                        <span t-out="style['hs_code']">6204.63</span>
+                    </td>
+                    <td colspan="2" class="text-start text-muted" name="td_scale">
+                        <span t-if="style['scale']" t-out="style['scale']['name']">Letter scale XS-XXL</span>
+                    </td>
+                    <th t-foreach="style['sizes']" t-as="size" class="text-center o_size_matrix_report_size">
+                        <span t-out="size['name']">M</span>
+                    </th>
+                    <td t-foreach="padding_cells" t-as="padding_cell"/>
+                    <td/>
+                    <t t-if="show_prices">
+                        <td/>
+                        <td t-if="size_matrix['show_taxes']"/>
+                        <td/>
+                    </t>
+                </tr>
+                <tr t-foreach="style['rows']" t-as="row" class="o_size_matrix_report_row">
+                    <td class="text-start" name="td_composition">
+                        <span t-out="', '.join(composition['name'] for composition in row['compositions'])">Polyester</span>
+                    </td>
+                    <td class="text-start" name="td_color">
+                        <span t-out="row['color']['name']">Black</span>
+                    </td>
+                    <td t-foreach="row['cells']" t-as="cell" class="text-center">
+                        <span
+                            t-if="cell['quantity']"
+                            t-out="cell['quantity']"
+                            t-options="{'widget': 'float', 'min_precision': 0}"
+                        >300</span>
+                    </td>
+                    <td t-foreach="padding_cells" t-as="padding_cell"/>
+                    <td class="text-end" name="td_quantity">
+                        <span
+                            t-out="row['quantity']"
+                            t-options="{'widget': 'float', 'min_precision': 0}"
+                        >1,000</span>
+                    </td>
+                    <t t-if="show_prices">
+                        <td class="text-end" name="td_price_unit">
+                            <span
+                                t-out="row['price_unit']"
+                                t-options="{'widget': 'float', 'precision': 2}"
+                            >12.50</span>
+                        </td>
+                        <td t-if="size_matrix['show_taxes']" class="text-start" name="td_taxes">
+                            <span t-out="row['taxes']">15%</span>
+                        </td>
+                        <td class="text-end" name="td_amount">
+                            <span
+                                t-out="row['amount']"
+                                t-options="{'widget': 'monetary', 'display_currency': currency}"
+                            >12,500.00</span>
+                        </td>
+                    </t>
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr class="o_size_matrix_report_total">
+                    <td
+                        class="text-end"
+                        t-att-colspan="4 + size_column_count + (1 if size_matrix['show_images'] else 0) + (1 if size_matrix['show_hs_codes'] else 0)"
+                    >Total units</td>
+                    <td class="text-end">
+                        <strong
+                            t-out="size_matrix['quantity']"
+                            t-options="{'widget': 'float', 'min_precision': 0}"
+                        >2,750</strong>
+                    </td>
+                    <td
+                        t-if="show_prices"
+                        t-att-colspan="3 if size_matrix['show_taxes'] else 2"
+                    />
+                </tr>
+            </tfoot>
+        </table>
+    </template>
+</odoo>

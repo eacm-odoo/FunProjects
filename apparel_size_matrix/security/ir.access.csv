@@ -1,0 +1,7 @@
+id,name,model_id,group_id/id,operation,domain
+access_product_size_scale_user,product.size.scale.user,product.size.scale,base.group_user,r,
+access_product_size_scale_manager,product.size.scale.manager,product.size.scale,product.group_product_manager,crud,
+access_product_customer_code_user,product.customer.code.user,product.customer.code,base.group_user,r,
+access_product_customer_code_salesman,product.customer.code.salesman,product.customer.code,sales_team.group_sale_salesman,crud,
+access_product_customer_code_purchase_user,product.customer.code.purchase.user,product.customer.code,purchase.group_purchase_user,crud,
+access_product_customer_code_invoice,product.customer.code.invoice,product.customer.code,account.group_account_invoice,crud,

@@ -1,0 +1,17 @@
+<odoo>
+    <record id="view_order_form" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.apparel.size.matrix</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='order_lines']/field[@name='order_line']" position="before">
+                <field name="size_matrix" invisible="1"/>
+                <field name="size_matrix_layout" invisible="1"/>
+                <field name="size_matrix_update" invisible="1"/>
+            </xpath>
+            <xpath expr="//page[@name='order_lines']/field[@name='order_line']" position="attributes">
+                <attribute name="widget">size_matrix_sale_o2m</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="apparel_size_matrix.SizeMatrixOne2Many">
+        <div class="o_size_matrix_one2many">
+            <div class="d-flex justify-content-end mb-2">
+                <div class="btn-group btn-group-sm" role="group" aria-label="Lines display">
+                    <button
+                        type="button"
+                        class="btn"
+                        t-att-class="this.displayState.showMatrix ? 'btn-primary' : 'btn-secondary'"
+                        t-on-click="() => this.showMatrix(true)"
+                    >Matrix</button>
+                    <button
+                        type="button"
+                        class="btn"
+                        t-att-class="this.displayState.showMatrix ? 'btn-secondary' : 'btn-primary'"
+                        t-on-click="() => this.showMatrix(false)"
+                    >Variant Detail</button>
+                </div>
+            </div>
+            <SizeMatrix
+                t-if="this.displayState.showMatrix"
+                record="this.props.record"
+                readonly="this.props.readonly"
+                styleDomain="this.sizeMatrixStyleDomain"
+            />
+            <t t-else="" t-call="web.X2ManyField"/>
+        </div>
+    </t>
+
+</templates>

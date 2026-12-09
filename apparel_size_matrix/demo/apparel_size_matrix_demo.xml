@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Base products: no attributes yet, the orders add their sizes and colors -->
+    <record id="product_template_classic_shorts" model="product.template">
+        <field name="name">Classic Shorts</field>
+        <field name="style_code">CS-1001</field>
+        <field name="size_scale_id" ref="product_size_scale_letter"/>
+        <field name="categ_id" ref="product.product_category_goods"/>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="list_price">12.50</field>
+        <field name="standard_price">6.20</field>
+        <field name="invoice_policy">order</field>
+        <field name="purchase_method">purchase</field>
+        <field name="description_sale">Shorts with an elastic waist</field>
+        <field name="hs_code">6204.63</field>
+        <field name="image_1920" type="base64" file="apparel_size_matrix/static/img/demo_classic_shorts.png"/>
+    </record>
+    <record id="product_template_tailored_trousers" model="product.template">
+        <field name="name">Tailored Trousers</field>
+        <field name="style_code">TT-2001</field>
+        <field name="size_scale_id" ref="product_size_scale_numeric"/>
+        <field name="categ_id" ref="product.product_category_goods"/>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="list_price">18.90</field>
+        <field name="standard_price">9.40</field>
+        <field name="invoice_policy">order</field>
+        <field name="purchase_method">purchase</field>
+        <field name="hs_code">6203.43</field>
+        <field name="image_1920" type="base64" file="apparel_size_matrix/static/img/demo_tailored_trousers.png"/>
+    </record>
+    <record id="product_template_knit_scarf" model="product.template">
+        <field name="name">Knit Scarf</field>
+        <field name="style_code">KS-3001</field>
+        <field name="size_scale_id" ref="product_size_scale_one_size"/>
+        <field name="categ_id" ref="product.product_category_goods"/>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="list_price">4.50</field>
+        <field name="standard_price">1.80</field>
+        <field name="invoice_policy">order</field>
+        <field name="purchase_method">purchase</field>
+    </record>
+
+    <record id="product_customer_code_classic_shorts_res_partner_2" model="product.customer.code">
+        <field name="partner_id" ref="base.res_partner_2"/>
+        <field name="product_tmpl_id" ref="product_template_classic_shorts"/>
+        <field name="code">AC-SH-100</field>
+    </record>
+    <record id="product_customer_code_tailored_trousers_res_partner_2" model="product.customer.code">
+        <field name="partner_id" ref="base.res_partner_2"/>
+        <field name="product_tmpl_id" ref="product_template_tailored_trousers"/>
+        <field name="code">AC-TR-200</field>
+    </record>
+    <record id="product_customer_code_classic_shorts_res_partner_12" model="product.customer.code">
+        <field name="partner_id" ref="base.res_partner_12"/>
+        <field name="product_tmpl_id" ref="product_template_classic_shorts"/>
+        <field name="code">AZ-1001</field>
+    </record>
+    <record id="product_customer_code_knit_scarf_res_partner_12" model="product.customer.code">
+        <field name="partner_id" ref="base.res_partner_12"/>
+        <field name="product_tmpl_id" ref="product_template_knit_scarf"/>
+        <field name="code">AZ-SC-9</field>
+    </record>
+
+    <!-- Vendor prices, used by the purchase orders -->
+    <record id="product_supplierinfo_classic_shorts" model="product.supplierinfo">
+        <field name="partner_id" ref="base.res_partner_1"/>
+        <field name="product_tmpl_id" ref="product_template_classic_shorts"/>
+        <field name="price">5.20</field>
+    </record>
+    <record id="product_supplierinfo_tailored_trousers" model="product.supplierinfo">
+        <field name="partner_id" ref="base.res_partner_1"/>
+        <field name="product_tmpl_id" ref="product_template_tailored_trousers"/>
+        <field name="price">6.10</field>
+    </record>
+    <record id="product_supplierinfo_knit_scarf" model="product.supplierinfo">
+        <field name="partner_id" ref="base.res_partner_1"/>
+        <field name="product_tmpl_id" ref="product_template_knit_scarf"/>
+        <field name="price">1.60</field>
+    </record>
+
+    <!-- Sold next to the styles, without the matrix -->
+    <record id="product_product_garment_labeling" model="product.product">
+        <field name="name">Garment Labeling</field>
+        <field name="type">service</field>
+        <field name="list_price">0.15</field>
+    </record>
+
+    <!-- Quotation: three size scales, a row with two compositions, a color added without quantities and a labeling service under Other products -->
+    <record id="sale_order_size_matrix_quotation" model="sale.order">
+        <field name="partner_id" ref="base.res_partner_2"/>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="client_order_ref">Summer collection</field>
+    </record>
+    <function model="sale.order" name="_apply_size_matrix_changes">
+        <value eval="[ref('sale_order_size_matrix_quotation')]"/>
+        <value eval="[
+            {'op': 'add_style', 'product_template_id': ref('product_template_classic_shorts')},
+            {'op': 'set_sizes', 'product_template_id': ref('product_template_classic_shorts'), 'scale_id': ref('product_size_scale_letter'), 'size_ids': [ref('apparel_size_matrix.product_attribute_value_size_s'), ref('apparel_size_matrix.product_attribute_value_size_m'), ref('apparel_size_matrix.product_attribute_value_size_l'), ref('apparel_size_matrix.product_attribute_value_size_xl')]},
+            {'op': 'set_quantity', 'product_template_id': ref('product_template_classic_shorts'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_black'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_polyester')], 'size_id': ref('apparel_size_matrix.product_attribute_value_size_s'), 'quantity': 400},
+            {'op': 'set_quantity', 'product_template_id': ref('product_template_classic_shorts'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_black'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_polyester')], 'size_id': ref('apparel_size_matrix.product_attribute_value_size_m'), 'quantity': 600},
+            {'op': 'set_quantity', 'product_template_id': ref('product_template_classic_shorts'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_black'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_polyester')], 'size_id': ref('apparel_size_matrix.product_attribute_value_size_l'), 'quantity': 600},
+            {'op': 'set_quantity', 'product_template_id': ref('product_template_classic_shorts'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_black'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_polyester')], 'size_id': ref('apparel_size_matrix.product_attribute_value_size_xl'), 'quantity': 400},
+            {'op': 'set_price', 'product_template_id': ref('product_template_classic_shorts'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_black'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_polyester')], 'price_unit': 7.80},
+            {'op': 'set_quantity', 'product_template_id': ref('product_template_classic_shorts'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_navy'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_polyester')], 'size_id': ref('apparel_size_matrix.product_attribute_value_size_s'), 'quantity': 320},
+            {'op': 'set_quantity', 'product_template_id': ref('product_template_classic_shorts'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_navy'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_polyester')], 'size_id': ref('apparel_size_matrix.product_attribute_value_size_m'), 'quantity': 480},
+            {'op': 'set_quantity', 'product_template_id': ref('product_template_classic_shorts'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_navy'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_polyester')], 'size_id': ref('apparel_size_matrix.product_attribute_value_size_l'), 'quantity': 480},
+            {'op': 'set_quantity', 'product_template_id': ref('product_template_classic_shorts'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_navy'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_polyester')], 'size_id': ref('apparel_size_matrix.product_attribute_value_size_xl'), 'quantity': 320},
+            {'op': 'set_price', 'product_template_id': ref('product_template_classic_shorts'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_navy'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_polyester')], 'price_unit': 7.80},
+            {'op': 'set_quantity', 'product_template_id': ref('product_template_classic_shorts'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_gray'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_polyester'), ref('apparel_size_matrix.product_attribute_value_composition_elastane')], 'size_id': ref('apparel_size_matrix.product_attribute_value_size_s'), 'quantity': 200},
+            {'op': 'set_quantity', 'product_template_id': ref('product_template_classic_shorts'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_gray'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_polyester'), ref('apparel_size_matrix.product_attribute_value_composition_elastane')], 'size_id': ref('apparel_size_matrix.product_attribute_value_size_m'), 'quantity': 300},
+            {'op': 'set_quantity', 'product_template_id': ref('product_template_classic_shorts'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_gray'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_polyester'), ref('apparel_size_matrix.product_attribute_value_composition_elastane')], 'size_id': ref('apparel_size_matrix.product_attribute_value_size_l'), 'quantity': 300},
+            {'op': 'set_quantity', 'product_template_id': ref('product_template_classic_shorts'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_gray'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_polyester'), ref('apparel_size_matrix.product_attribute_value_composition_elastane')], 'size_id': ref('apparel_size_matrix.product_attribute_value_size_xl'), 'quantity': 200},
+            {'op': 'set_price', 'product_template_id': ref('product_template_classic_shorts'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_gray'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_polyester'), ref('apparel_size_matrix.product_attribute_value_composition_elastane')], 'price_unit': 8.10},
+            {'op': 'add_row', 'product_template_id': ref('product_template_classic_shorts'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_red'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_polyester')]},
+            {'op': 'add_style', 'product_template_id': ref('product_template_tailored_trousers')},
+            {'op': 'set_sizes', 'product_template_id': ref('product_template_tailored_trousers'), 'scale_id': ref('product_size_scale_numeric'), 'size_ids': [ref('apparel_size_matrix.product_attribute_value_size_30'), ref('apparel_size_matrix.product_attribute_value_size_32'), ref('apparel_size_matrix.product_attribute_value_size_34'), ref('apparel_size_matrix.product_attribute_value_size_36'), ref('apparel_size_matrix.product_attribute_value_size_38')]},
+            {'op': 'set_quantity', 'product_template_id': ref('product_template_tailored_trousers'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_black'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_polyamide')], 'size_id': ref('apparel_size_matrix.product_attribute_value_size_30'), 'quantity': 66},
+            {'op': 'set_quantity', 'product_template_id': ref('product_template_tailored_trousers'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_black'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_polyamide')], 'size_id': ref('apparel_size_matrix.product_attribute_value_size_32'), 'quantity': 134},
+            {'op': 'set_quantity', 'product_template_id': ref('product_template_tailored_trousers'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_black'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_polyamide')], 'size_id': ref('apparel_size_matrix.product_attribute_value_size_34'), 'quantity': 200},
+            {'op': 'set_quantity', 'product_template_id': ref('product_template_tailored_trousers'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_black'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_polyamide')], 'size_id': ref('apparel_size_matrix.product_attribute_value_size_36'), 'quantity': 134},
+            {'op': 'set_quantity', 'product_template_id': ref('product_template_tailored_trousers'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_black'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_polyamide')], 'size_id': ref('apparel_size_matrix.product_attribute_value_size_38'), 'quantity': 66},
+            {'op': 'set_price', 'product_template_id': ref('product_template_tailored_trousers'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_black'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_polyamide')], 'price_unit': 8.90},
+            {'op': 'set_quantity', 'product_template_id': ref('product_template_tailored_trousers'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_navy'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_polyamide')], 'size_id': ref('apparel_size_matrix.product_attribute_value_size_30'), 'quantity': 44},
+            {'op': 'set_quantity', 'product_template_id': ref('product_template_tailored_trousers'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_navy'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_polyamide')], 'size_id': ref('apparel_size_matrix.product_attribute_value_size_32'), 'quantity': 89},
+            {'op': 'set_quantity', 'product_template_id': ref('product_template_tailored_trousers'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_navy'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_polyamide')], 'size_id': ref('apparel_size_matrix.product_attribute_value_size_34'), 'quantity': 134},
+            {'op': 'set_quantity', 'product_template_id': ref('product_template_tailored_trousers'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_navy'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_polyamide')], 'size_id': ref('apparel_size_matrix.product_attribute_value_size_36'), 'quantity': 89},
+            {'op': 'set_quantity', 'product_template_id': ref('product_template_tailored_trousers'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_navy'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_polyamide')], 'size_id': ref('apparel_size_matrix.product_attribute_value_size_38'), 'quantity': 44},
+            {'op': 'set_price', 'product_template_id': ref('product_template_tailored_trousers'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_navy'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_polyamide')], 'price_unit': 8.90},
+            {'op': 'add_style', 'product_template_id': ref('product_template_knit_scarf')},
+            {'op': 'set_sizes', 'product_template_id': ref('product_template_knit_scarf'), 'scale_id': ref('product_size_scale_one_size'), 'size_ids': [ref('apparel_size_matrix.product_attribute_value_size_u')]},
+            {'op': 'set_quantity', 'product_template_id': ref('product_template_knit_scarf'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_chocolate'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_acrylic')], 'size_id': ref('apparel_size_matrix.product_attribute_value_size_u'), 'quantity': 500},
+            {'op': 'set_price', 'product_template_id': ref('product_template_knit_scarf'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_chocolate'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_acrylic')], 'price_unit': 2.25},
+            {'op': 'set_quantity', 'product_template_id': ref('product_template_knit_scarf'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_navy'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_acrylic')], 'size_id': ref('apparel_size_matrix.product_attribute_value_size_u'), 'quantity': 800},
+            {'op': 'set_price', 'product_template_id': ref('product_template_knit_scarf'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_navy'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_acrylic')], 'price_unit': 2.25},
+            {'op': 'set_quantity', 'product_template_id': ref('product_template_knit_scarf'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_burgundy'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_acrylic')], 'size_id': ref('apparel_size_matrix.product_attribute_value_size_u'), 'quantity': 500},
+            {'op': 'set_price', 'product_template_id': ref('product_template_knit_scarf'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_burgundy'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_acrylic')], 'price_unit': 2.25},
+        ]"/>
+    </function>
+    <record id="sale_order_size_matrix_quotation_line_labeling" model="sale.order.line">
+        <field name="order_id" ref="sale_order_size_matrix_quotation"/>
+        <field name="product_id" ref="product_product_garment_labeling"/>
+        <field name="product_uom_qty">7400</field>
+        <field name="sequence">100</field>
+    </record>
+
+    <!-- Confirmed order: its delivery holds one line per size and color -->
+    <record id="sale_order_size_matrix_confirmed" model="sale.order">
+        <field name="partner_id" ref="base.res_partner_12"/>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="client_order_ref">Winter restock</field>
+    </record>
+    <function model="sale.order" name="_apply_size_matrix_changes">
+        <value eval="[ref('sale_order_size_matrix_confirmed')]"/>
+        <value eval="[
+            {'op': 'add_style', 'product_template_id': ref('product_template_classic_shorts')},
+            {'op': 'set_sizes', 'product_template_id': ref('product_template_classic_shorts'), 'scale_id': ref('product_size_scale_letter'), 'size_ids': [ref('apparel_size_matrix.product_attribute_value_size_s'), ref('apparel_size_matrix.product_attribute_value_size_m'), ref('apparel_size_matrix.product_attribute_value_size_l')]},
+            {'op': 'set_quantity', 'product_template_id': ref('product_template_classic_shorts'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_black'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_polyester')], 'size_id': ref('apparel_size_matrix.product_attribute_value_size_s'), 'quantity': 20},
+            {'op': 'set_quantity', 'product_template_id': ref('product_template_classic_shorts'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_black'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_polyester')], 'size_id': ref('apparel_size_matrix.product_attribute_value_size_m'), 'quantity': 30},
+            {'op': 'set_quantity', 'product_template_id': ref('product_template_classic_shorts'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_black'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_polyester')], 'size_id': ref('apparel_size_matrix.product_attribute_value_size_l'), 'quantity': 30},
+            {'op': 'set_quantity', 'product_template_id': ref('product_template_classic_shorts'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_navy'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_polyester')], 'size_id': ref('apparel_size_matrix.product_attribute_value_size_s'), 'quantity': 10},
+            {'op': 'set_quantity', 'product_template_id': ref('product_template_classic_shorts'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_navy'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_polyester')], 'size_id': ref('apparel_size_matrix.product_attribute_value_size_m'), 'quantity': 15},
+            {'op': 'set_quantity', 'product_template_id': ref('product_template_classic_shorts'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_navy'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_polyester')], 'size_id': ref('apparel_size_matrix.product_attribute_value_size_l'), 'quantity': 15},
+            {'op': 'add_style', 'product_template_id': ref('product_template_knit_scarf')},
+            {'op': 'set_sizes', 'product_template_id': ref('product_template_knit_scarf'), 'scale_id': ref('product_size_scale_one_size'), 'size_ids': [ref('apparel_size_matrix.product_attribute_value_size_u')]},
+            {'op': 'set_quantity', 'product_template_id': ref('product_template_knit_scarf'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_chocolate'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_acrylic')], 'size_id': ref('apparel_size_matrix.product_attribute_value_size_u'), 'quantity': 50},
+        ]"/>
+    </function>
+    <function model="sale.order" name="action_confirm" eval="[[ref('sale_order_size_matrix_confirmed')]]"/>
+    <function model="sale.order" name="_create_invoices" eval="[[ref('sale_order_size_matrix_confirmed')]]"/>
+
+    <!-- Quotation of a style without image nor HS code: the report leaves those columns out -->
+    <record id="sale_order_size_matrix_scarves" model="sale.order">
+        <field name="partner_id" ref="base.res_partner_10"/>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="client_order_ref">Scarves</field>
+    </record>
+    <function model="sale.order" name="_apply_size_matrix_changes">
+        <value eval="[ref('sale_order_size_matrix_scarves')]"/>
+        <value eval="[
+            {'op': 'add_style', 'product_template_id': ref('product_template_knit_scarf')},
+            {'op': 'set_sizes', 'product_template_id': ref('product_template_knit_scarf'), 'scale_id': ref('product_size_scale_one_size'), 'size_ids': [ref('apparel_size_matrix.product_attribute_value_size_u')]},
+            {'op': 'set_quantity', 'product_template_id': ref('product_template_knit_scarf'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_black'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_acrylic')], 'size_id': ref('apparel_size_matrix.product_attribute_value_size_u'), 'quantity': 120},
+            {'op': 'set_quantity', 'product_template_id': ref('product_template_knit_scarf'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_gray'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_acrylic'), ref('apparel_size_matrix.product_attribute_value_composition_polyester')], 'size_id': ref('apparel_size_matrix.product_attribute_value_size_u'), 'quantity': 80},
+        ]"/>
+    </function>
+
+    <!-- Request for quotation bought for a customer, whose codes it shows: vendor prices, and a row priced by hand -->
+    <record id="purchase_order_size_matrix_rfq" model="purchase.order">
+        <field name="partner_id" ref="base.res_partner_1"/>
+        <field name="customer_id" ref="base.res_partner_2"/>
+        <field name="partner_ref">Summer collection</field>
+        <field name="user_id" ref="base.user_admin"/>
+    </record>
+    <function model="purchase.order" name="_apply_size_matrix_changes">
+        <value eval="[ref('purchase_order_size_matrix_rfq')]"/>
+        <value eval="[
+            {'op': 'add_style', 'product_template_id': ref('product_template_classic_shorts')},
+            {'op': 'set_sizes', 'product_template_id': ref('product_template_classic_shorts'), 'scale_id': ref('product_size_scale_letter'), 'size_ids': [ref('apparel_size_matrix.product_attribute_value_size_s'), ref('apparel_size_matrix.product_attribute_value_size_m'), ref('apparel_size_matrix.product_attribute_value_size_l'), ref('apparel_size_matrix.product_attribute_value_size_xl')]},
+            {'op': 'set_quantity', 'product_template_id': ref('product_template_classic_shorts'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_black'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_polyester')], 'size_id': ref('apparel_size_matrix.product_attribute_value_size_s'), 'quantity': 400},
+            {'op': 'set_quantity', 'product_template_id': ref('product_template_classic_shorts'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_black'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_polyester')], 'size_id': ref('apparel_size_matrix.product_attribute_value_size_m'), 'quantity': 600},
+            {'op': 'set_quantity', 'product_template_id': ref('product_template_classic_shorts'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_black'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_polyester')], 'size_id': ref('apparel_size_matrix.product_attribute_value_size_l'), 'quantity': 600},
+            {'op': 'set_quantity', 'product_template_id': ref('product_template_classic_shorts'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_black'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_polyester')], 'size_id': ref('apparel_size_matrix.product_attribute_value_size_xl'), 'quantity': 400},
+            {'op': 'set_quantity', 'product_template_id': ref('product_template_classic_shorts'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_navy'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_polyester')], 'size_id': ref('apparel_size_matrix.product_attribute_value_size_s'), 'quantity': 320},
+            {'op': 'set_quantity', 'product_template_id': ref('product_template_classic_shorts'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_navy'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_polyester')], 'size_id': ref('apparel_size_matrix.product_attribute_value_size_m'), 'quantity': 480},
+            {'op': 'set_quantity', 'product_template_id': ref('product_template_classic_shorts'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_navy'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_polyester')], 'size_id': ref('apparel_size_matrix.product_attribute_value_size_l'), 'quantity': 480},
+            {'op': 'set_quantity', 'product_template_id': ref('product_template_classic_shorts'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_navy'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_polyester')], 'size_id': ref('apparel_size_matrix.product_attribute_value_size_xl'), 'quantity': 320},
+            {'op': 'set_quantity', 'product_template_id': ref('product_template_classic_shorts'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_gray'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_polyester'), ref('apparel_size_matrix.product_attribute_value_composition_elastane')], 'size_id': ref('apparel_size_matrix.product_attribute_value_size_s'), 'quantity': 200},
+            {'op': 'set_quantity', 'product_template_id': ref('product_template_classic_shorts'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_gray'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_polyester'), ref('apparel_size_matrix.product_attribute_value_composition_elastane')], 'size_id': ref('apparel_size_matrix.product_attribute_value_size_m'), 'quantity': 300},
+            {'op': 'set_quantity', 'product_template_id': ref('product_template_classic_shorts'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_gray'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_polyester'), ref('apparel_size_matrix.product_attribute_value_composition_elastane')], 'size_id': ref('apparel_size_matrix.product_attribute_value_size_l'), 'quantity': 300},
+            {'op': 'set_quantity', 'product_template_id': ref('product_template_classic_shorts'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_gray'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_polyester'), ref('apparel_size_matrix.product_attribute_value_composition_elastane')], 'size_id': ref('apparel_size_matrix.product_attribute_value_size_xl'), 'quantity': 200},
+            {'op': 'set_price', 'product_template_id': ref('product_template_classic_shorts'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_gray'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_polyester'), ref('apparel_size_matrix.product_attribute_value_composition_elastane')], 'price_unit': 5.60},
+            {'op': 'add_style', 'product_template_id': ref('product_template_tailored_trousers')},
+            {'op': 'set_sizes', 'product_template_id': ref('product_template_tailored_trousers'), 'scale_id': ref('product_size_scale_numeric'), 'size_ids': [ref('apparel_size_matrix.product_attribute_value_size_30'), ref('apparel_size_matrix.product_attribute_value_size_32'), ref('apparel_size_matrix.product_attribute_value_size_34'), ref('apparel_size_matrix.product_attribute_value_size_36'), ref('apparel_size_matrix.product_attribute_value_size_38')]},
+            {'op': 'set_quantity', 'product_template_id': ref('product_template_tailored_trousers'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_black'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_polyamide')], 'size_id': ref('apparel_size_matrix.product_attribute_value_size_30'), 'quantity': 66},
+            {'op': 'set_quantity', 'product_template_id': ref('product_template_tailored_trousers'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_black'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_polyamide')], 'size_id': ref('apparel_size_matrix.product_attribute_value_size_32'), 'quantity': 134},
+            {'op': 'set_quantity', 'product_template_id': ref('product_template_tailored_trousers'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_black'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_polyamide')], 'size_id': ref('apparel_size_matrix.product_attribute_value_size_34'), 'quantity': 200},
+            {'op': 'set_quantity', 'product_template_id': ref('product_template_tailored_trousers'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_black'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_polyamide')], 'size_id': ref('apparel_size_matrix.product_attribute_value_size_36'), 'quantity': 134},
+            {'op': 'set_quantity', 'product_template_id': ref('product_template_tailored_trousers'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_black'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_polyamide')], 'size_id': ref('apparel_size_matrix.product_attribute_value_size_38'), 'quantity': 66},
+        ]"/>
+    </function>
+
+    <!-- Confirmed purchase order: a receipt line per size and color, a quotation for its customer -->
+    <record id="purchase_order_size_matrix_confirmed" model="purchase.order">
+        <field name="partner_id" ref="base.res_partner_1"/>
+        <field name="customer_id" ref="base.res_partner_12"/>
+        <field name="partner_ref">Winter restock</field>
+        <field name="user_id" ref="base.user_admin"/>
+    </record>
+    <function model="purchase.order" name="_apply_size_matrix_changes">
+        <value eval="[ref('purchase_order_size_matrix_confirmed')]"/>
+        <value eval="[
+            {'op': 'add_style', 'product_template_id': ref('product_template_classic_shorts')},
+            {'op': 'set_sizes', 'product_template_id': ref('product_template_classic_shorts'), 'scale_id': ref('product_size_scale_letter'), 'size_ids': [ref('apparel_size_matrix.product_attribute_value_size_s'), ref('apparel_size_matrix.product_attribute_value_size_m'), ref('apparel_size_matrix.product_attribute_value_size_l')]},
+            {'op': 'set_quantity', 'product_template_id': ref('product_template_classic_shorts'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_black'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_polyester')], 'size_id': ref('apparel_size_matrix.product_attribute_value_size_s'), 'quantity': 20},
+            {'op': 'set_quantity', 'product_template_id': ref('product_template_classic_shorts'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_black'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_polyester')], 'size_id': ref('apparel_size_matrix.product_attribute_value_size_m'), 'quantity': 30},
+            {'op': 'set_quantity', 'product_template_id': ref('product_template_classic_shorts'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_black'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_polyester')], 'size_id': ref('apparel_size_matrix.product_attribute_value_size_l'), 'quantity': 30},
+            {'op': 'set_quantity', 'product_template_id': ref('product_template_classic_shorts'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_navy'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_polyester')], 'size_id': ref('apparel_size_matrix.product_attribute_value_size_s'), 'quantity': 10},
+            {'op': 'set_quantity', 'product_template_id': ref('product_template_classic_shorts'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_navy'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_polyester')], 'size_id': ref('apparel_size_matrix.product_attribute_value_size_m'), 'quantity': 15},
+            {'op': 'set_quantity', 'product_template_id': ref('product_template_classic_shorts'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_navy'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_polyester')], 'size_id': ref('apparel_size_matrix.product_attribute_value_size_l'), 'quantity': 15},
+            {'op': 'add_style', 'product_template_id': ref('product_template_knit_scarf')},
+            {'op': 'set_sizes', 'product_template_id': ref('product_template_knit_scarf'), 'scale_id': ref('product_size_scale_one_size'), 'size_ids': [ref('apparel_size_matrix.product_attribute_value_size_u')]},
+            {'op': 'set_quantity', 'product_template_id': ref('product_template_knit_scarf'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_chocolate'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_acrylic')], 'size_id': ref('apparel_size_matrix.product_attribute_value_size_u'), 'quantity': 50},
+        ]"/>
+    </function>
+    <function model="purchase.order" name="button_confirm" eval="[[ref('purchase_order_size_matrix_confirmed')]]"/>
+    <function model="purchase.order" name="action_create_invoice" eval="[[ref('purchase_order_size_matrix_confirmed')]]"/>
+
+    <!-- Customer invoice typed in the matrix, without a sales order -->
+    <record id="account_move_size_matrix_invoice" model="account.move">
+        <field name="move_type">out_invoice</field>
+        <field name="partner_id" ref="base.res_partner_10"/>
+        <field name="ref">Scarves sample</field>
+    </record>
+    <function model="account.move" name="_apply_size_matrix_changes">
+        <value eval="[ref('account_move_size_matrix_invoice')]"/>
+        <value eval="[
+            {'op': 'add_style', 'product_template_id': ref('product_template_knit_scarf')},
+            {'op': 'set_sizes', 'product_template_id': ref('product_template_knit_scarf'), 'scale_id': ref('product_size_scale_one_size'), 'size_ids': [ref('apparel_size_matrix.product_attribute_value_size_u')]},
+            {'op': 'set_quantity', 'product_template_id': ref('product_template_knit_scarf'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_navy'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_acrylic')], 'size_id': ref('apparel_size_matrix.product_attribute_value_size_u'), 'quantity': 24},
+            {'op': 'set_price', 'product_template_id': ref('product_template_knit_scarf'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_navy'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_acrylic')], 'price_unit': 4.20},
+            {'op': 'set_quantity', 'product_template_id': ref('product_template_knit_scarf'), 'color_id': ref('apparel_size_matrix.product_attribute_value_color_burgundy'), 'composition_ids': [ref('apparel_size_matrix.product_attribute_value_composition_acrylic')], 'size_id': ref('apparel_size_matrix.product_attribute_value_size_u'), 'quantity': 12},
+        ]"/>
+    </function>
+</odoo>

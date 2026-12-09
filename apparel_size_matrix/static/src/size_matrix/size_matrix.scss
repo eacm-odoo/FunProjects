@@ -1,0 +1,69 @@
+.o_size_matrix_table {
+    --SizeMatrix-cell-width: 3.5rem;
+
+    th {
+        white-space: nowrap;
+    }
+
+    .o_size_matrix_sizes_header,
+    .o_size_matrix_size_name,
+    .o_size_matrix_cell,
+    .o_size_matrix_padding {
+        background-color: $gray-100;
+    }
+
+    .o_size_matrix_style_header {
+        background-color: $gray-200;
+
+        > td,
+        > th {
+            border-top: $border-width solid $border-color;
+        }
+    }
+
+    .o_size_matrix_cell {
+        width: var(--SizeMatrix-cell-width);
+        min-width: var(--SizeMatrix-cell-width);
+        text-align: end;
+
+        input {
+            width: 100%;
+            padding-inline: 0.25rem;
+        }
+    }
+
+    .o_size_matrix_price input {
+        width: 5.5rem;
+    }
+
+    .o_size_matrix_product {
+        min-width: 9rem;
+    }
+
+    .o_size_matrix_photo {
+        width: 4rem;
+
+        img {
+            width: 3rem;
+            height: 3rem;
+            object-fit: cover;
+        }
+    }
+
+    .o_size_matrix_customer_code,
+    .o_size_matrix_hs_code {
+        min-width: 6rem;
+    }
+
+    .o_size_matrix_composition {
+        min-width: 11rem;
+    }
+
+    .o_size_matrix_add_color {
+        min-width: 11rem;
+    }
+
+    .o_size_matrix_actions {
+        width: 1.5rem;
+    }
+}

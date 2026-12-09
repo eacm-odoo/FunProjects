@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="product_attribute_size" model="product.attribute">
+        <field name="name">Apparel Size</field>
+        <field name="sequence">5</field>
+        <field name="display_type">pills</field>
+        <field name="create_variant">dynamic</field>
+        <field name="size_matrix_role">size</field>
+    </record>
+    <record id="product_attribute_color" model="product.attribute">
+        <field name="name">Apparel Color</field>
+        <field name="sequence">6</field>
+        <field name="display_type">color</field>
+        <field name="create_variant">dynamic</field>
+        <field name="size_matrix_role">color</field>
+    </record>
+    <record id="product_attribute_composition" model="product.attribute">
+        <field name="name">Composition</field>
+        <field name="sequence">7</field>
+        <field name="display_type">multi</field>
+        <field name="create_variant">no_variant</field>
+        <field name="size_matrix_role">composition</field>
+    </record>
+
+    <!-- Sizes: letters, then waist sizes (even numbers), then one size -->
+    <record id="product_attribute_value_size_xs" model="product.attribute.value">
+        <field name="name">XS</field>
+        <field name="attribute_id" ref="product_attribute_size"/>
+        <field name="sequence">1</field>
+    </record>
+    <record id="product_attribute_value_size_s" model="product.attribute.value">
+        <field name="name">S</field>
+        <field name="attribute_id" ref="product_attribute_size"/>
+        <field name="sequence">2</field>
+    </record>
+    <record id="product_attribute_value_size_m" model="product.attribute.value">
+        <field name="name">M</field>
+        <field name="attribute_id" ref="product_attribute_size"/>
+        <field name="sequence">3</field>
+    </record>
+    <record id="product_attribute_value_size_l" model="product.attribute.value">
+        <field name="name">L</field>
+        <field name="attribute_id" ref="product_attribute_size"/>
+        <field name="sequence">4</field>
+    </record>
+    <record id="product_attribute_value_size_xl" model="product.attribute.value">
+        <field name="name">XL</field>
+        <field name="attribute_id" ref="product_attribute_size"/>
+        <field name="sequence">5</field>
+    </record>
+    <record id="product_attribute_value_size_xxl" model="product.attribute.value">
+        <field name="name">XXL</field>
+        <field name="attribute_id" ref="product_attribute_size"/>
+        <field name="sequence">6</field>
+    </record>
+    <record id="product_attribute_value_size_26" model="product.attribute.value">
+        <field name="name">26</field>
+        <field name="attribute_id" ref="product_attribute_size"/>
+        <field name="sequence">7</field>
+    </record>
+    <record id="product_attribute_value_size_28" model="product.attribute.value">
+        <field name="name">28</field>
+        <field name="attribute_id" ref="product_attribute_size"/>
+        <field name="sequence">8</field>
+    </record>
+    <record id="product_attribute_value_size_30" model="product.attribute.value">
+        <field name="name">30</field>
+        <field name="attribute_id" ref="product_attribute_size"/>
+        <field name="sequence">9</field>
+    </record>
+    <record id="product_attribute_value_size_32" model="product.attribute.value">
+        <field name="name">32</field>
+        <field name="attribute_id" ref="product_attribute_size"/>
+        <field name="sequence">10</field>
+    </record>
+    <record id="product_attribute_value_size_34" model="product.attribute.value">
+        <field name="name">34</field>
+        <field name="attribute_id" ref="product_attribute_size"/>
+        <field name="sequence">11</field>
+    </record>
+    <record id="product_attribute_value_size_36" model="product.attribute.value">
+        <field name="name">36</field>
+        <field name="attribute_id" ref="product_attribute_size"/>
+        <field name="sequence">12</field>
+    </record>
+    <record id="product_attribute_value_size_38" model="product.attribute.value">
+        <field name="name">38</field>
+        <field name="attribute_id" ref="product_attribute_size"/>
+        <field name="sequence">13</field>
+    </record>
+    <record id="product_attribute_value_size_40" model="product.attribute.value">
+        <field name="name">40</field>
+        <field name="attribute_id" ref="product_attribute_size"/>
+        <field name="sequence">14</field>
+    </record>
+    <record id="product_attribute_value_size_42" model="product.attribute.value">
+        <field name="name">42</field>
+        <field name="attribute_id" ref="product_attribute_size"/>
+        <field name="sequence">15</field>
+    </record>
+    <record id="product_attribute_value_size_44" model="product.attribute.value">
+        <field name="name">44</field>
+        <field name="attribute_id" ref="product_attribute_size"/>
+        <field name="sequence">16</field>
+    </record>
+    <record id="product_attribute_value_size_46" model="product.attribute.value">
+        <field name="name">46</field>
+        <field name="attribute_id" ref="product_attribute_size"/>
+        <field name="sequence">17</field>
+    </record>
+    <record id="product_attribute_value_size_48" model="product.attribute.value">
+        <field name="name">48</field>
+        <field name="attribute_id" ref="product_attribute_size"/>
+        <field name="sequence">18</field>
+    </record>
+    <record id="product_attribute_value_size_50" model="product.attribute.value">
+        <field name="name">50</field>
+        <field name="attribute_id" ref="product_attribute_size"/>
+        <field name="sequence">19</field>
+    </record>
+    <record id="product_attribute_value_size_52" model="product.attribute.value">
+        <field name="name">52</field>
+        <field name="attribute_id" ref="product_attribute_size"/>
+        <field name="sequence">20</field>
+    </record>
+    <record id="product_attribute_value_size_u" model="product.attribute.value">
+        <field name="name">U</field>
+        <field name="attribute_id" ref="product_attribute_size"/>
+        <field name="sequence">21</field>
+    </record>
+
+    <record id="product_attribute_value_color_black" model="product.attribute.value">
+        <field name="name">Black</field>
+        <field name="attribute_id" ref="product_attribute_color"/>
+        <field name="html_color">#000000</field>
+        <field name="sequence">1</field>
+    </record>
+    <record id="product_attribute_value_color_white" model="product.attribute.value">
+        <field name="name">White</field>
+        <field name="attribute_id" ref="product_attribute_color"/>
+        <field name="html_color">#FFFFFF</field>
+        <field name="sequence">2</field>
+    </record>
+    <record id="product_attribute_value_color_gray" model="product.attribute.value">
+        <field name="name">Gray</field>
+        <field name="attribute_id" ref="product_attribute_color"/>
+        <field name="html_color">#808080</field>
+        <field name="sequence">3</field>
+    </record>
+    <record id="product_attribute_value_color_navy" model="product.attribute.value">
+        <field name="name">Navy</field>
+        <field name="attribute_id" ref="product_attribute_color"/>
+        <field name="html_color">#1F2A44</field>
+        <field name="sequence">4</field>
+    </record>
+    <record id="product_attribute_value_color_blue" model="product.attribute.value">
+        <field name="name">Blue</field>
+        <field name="attribute_id" ref="product_attribute_color"/>
+        <field name="html_color">#1E5AA8</field>
+        <field name="sequence">5</field>
+    </record>
+    <record id="product_attribute_value_color_red" model="product.attribute.value">
+        <field name="name">Red</field>
+        <field name="attribute_id" ref="product_attribute_color"/>
+        <field name="html_color">#C0392B</field>
+        <field name="sequence">6</field>
+    </record>
+    <record id="product_attribute_value_color_burgundy" model="product.attribute.value">
+        <field name="name">Burgundy</field>
+        <field name="attribute_id" ref="product_attribute_color"/>
+        <field name="html_color">#800020</field>
+        <field name="sequence">7</field>
+    </record>
+    <record id="product_attribute_value_color_green" model="product.attribute.value">
+        <field name="name">Green</field>
+        <field name="attribute_id" ref="product_attribute_color"/>
+        <field name="html_color">#2E7D32</field>
+        <field name="sequence">8</field>
+    </record>
+    <record id="product_attribute_value_color_beige" model="product.attribute.value">
+        <field name="name">Beige</field>
+        <field name="attribute_id" ref="product_attribute_color"/>
+        <field name="html_color">#D8C3A5</field>
+        <field name="sequence">9</field>
+    </record>
+    <record id="product_attribute_value_color_brown" model="product.attribute.value">
+        <field name="name">Brown</field>
+        <field name="attribute_id" ref="product_attribute_color"/>
+        <field name="html_color">#6D4C41</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="product_attribute_value_color_chocolate" model="product.attribute.value">
+        <field name="name">Chocolate</field>
+        <field name="attribute_id" ref="product_attribute_color"/>
+        <field name="html_color">#4E342E</field>
+        <field name="sequence">11</field>
+    </record>
+
+    <record id="product_attribute_value_composition_polyester" model="product.attribute.value">
+        <field name="name">Polyester</field>
+        <field name="attribute_id" ref="product_attribute_composition"/>
+        <field name="sequence">1</field>
+    </record>
+    <record id="product_attribute_value_composition_polyamide" model="product.attribute.value">
+        <field name="name">Polyamide</field>
+        <field name="attribute_id" ref="product_attribute_composition"/>
+        <field name="sequence">2</field>
+    </record>
+    <record id="product_attribute_value_composition_polyurethane" model="product.attribute.value">
+        <field name="name">Polyurethane</field>
+        <field name="attribute_id" ref="product_attribute_composition"/>
+        <field name="sequence">3</field>
+    </record>
+    <record id="product_attribute_value_composition_cotton" model="product.attribute.value">
+        <field name="name">Cotton</field>
+        <field name="attribute_id" ref="product_attribute_composition"/>
+        <field name="sequence">4</field>
+    </record>
+    <record id="product_attribute_value_composition_acrylic" model="product.attribute.value">
+        <field name="name">Acrylic</field>
+        <field name="attribute_id" ref="product_attribute_composition"/>
+        <field name="sequence">5</field>
+    </record>
+    <record id="product_attribute_value_composition_elastane" model="product.attribute.value">
+        <field name="name">Elastane</field>
+        <field name="attribute_id" ref="product_attribute_composition"/>
+        <field name="sequence">6</field>
+    </record>
+    <record id="product_attribute_value_composition_viscose" model="product.attribute.value">
+        <field name="name">Viscose</field>
+        <field name="attribute_id" ref="product_attribute_composition"/>
+        <field name="sequence">7</field>
+    </record>
+    <record id="product_attribute_value_composition_linen" model="product.attribute.value">
+        <field name="name">Linen</field>
+        <field name="attribute_id" ref="product_attribute_composition"/>
+        <field name="sequence">8</field>
+    </record>
+
+    <record id="product_size_scale_letter" model="product.size.scale">
+        <field name="name">Letter scale XS-XXL</field>
+        <field name="sequence">10</field>
+        <field
+            name="value_ids"
+            eval="[Command.set([
+                ref('product_attribute_value_size_xs'),
+                ref('product_attribute_value_size_s'),
+                ref('product_attribute_value_size_m'),
+                ref('product_attribute_value_size_l'),
+                ref('product_attribute_value_size_xl'),
+                ref('product_attribute_value_size_xxl'),
+            ])]"
+        />
+    </record>
+    <record id="product_size_scale_numeric" model="product.size.scale">
+        <field name="name">Numeric scale 26-52</field>
+        <field name="sequence">20</field>
+        <field
+            name="value_ids"
+            eval="[Command.set([
+                ref('product_attribute_value_size_26'),
+                ref('product_attribute_value_size_28'),
+                ref('product_attribute_value_size_30'),
+                ref('product_attribute_value_size_32'),
+                ref('product_attribute_value_size_34'),
+                ref('product_attribute_value_size_36'),
+                ref('product_attribute_value_size_38'),
+                ref('product_attribute_value_size_40'),
+                ref('product_attribute_value_size_42'),
+                ref('product_attribute_value_size_44'),
+                ref('product_attribute_value_size_46'),
+                ref('product_attribute_value_size_48'),
+                ref('product_attribute_value_size_50'),
+                ref('product_attribute_value_size_52'),
+            ])]"
+        />
+    </record>
+    <record id="product_size_scale_one_size" model="product.size.scale">
+        <field name="name">One size</field>
+        <field name="sequence">30</field>
+        <field
+            name="value_ids"
+            eval="[Command.set([
+                ref('product_attribute_value_size_u'),
+            ])]"
+        />
+    </record>
+</odoo>

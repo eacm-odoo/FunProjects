@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="apparel_size_matrix.SizeMatrix">
+        <div class="o_size_matrix">
+            <div class="table-responsive">
+                <table class="table table-sm align-middle o_size_matrix_table">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th class="o_size_matrix_photo">Image</th>
+                            <th>Customer Code</th>
+                            <th>HS Code</th>
+                            <th>Composition</th>
+                            <th>Color</th>
+                            <th class="text-center o_size_matrix_sizes_header" t-att-colspan="this.sizeColumnCount">Size</th>
+                            <th class="text-end">Qty</th>
+                            <th class="text-end">Unit Price</th>
+                            <th>Taxes</th>
+                            <th class="text-end">Amount</th>
+                            <th t-if="this.isEditable" class="o_size_matrix_actions"/>
+                        </tr>
+                    </thead>
+                    <tbody t-if="!this.matrix.styles.length and !this.matrix.other_lines.length">
+                        <tr>
+                            <td t-att-colspan="this.columnCount" class="text-muted text-center py-3">
+                                No lines yet. Add a style to type its quantities by size and color.
+                            </td>
+                        </tr>
+                    </tbody>
+                    <t t-foreach="this.matrix.styles" t-as="style" t-key="style.product_template_id">
+                        <t t-set="blockRowCount" t-value="this.getBlockRowCount(style)"/>
+                        <tbody class="o_size_matrix_style">
+                            <tr class="o_size_matrix_style_header">
+                                <td t-att-rowspan="blockRowCount" class="align-top o_size_matrix_product">
+                                    <div class="d-flex align-items-start gap-1">
+                                        <strong class="flex-grow-1" t-out="this.getStyleTitle(style)"/>
+                                        <button
+                                            t-if="this.isEditable"
+                                            type="button"
+                                            class="btn btn-link btn-sm p-0 text-danger"
+                                            title="Remove this style"
+                                            t-on-click="() => this.onRemoveStyle(style)"
+                                        >
+                                            <i class="oi" data-icon="delete"/>
+                                        </button>
+                                    </div>
+                                </td>
+                                <td t-att-rowspan="blockRowCount" class="align-top o_size_matrix_photo">
+                                    <img
+                                        t-if="this.hasImage(style)"
+                                        t-att-src="this.getImageUrl(style)"
+                                        class="rounded border"
+                                        alt=""
+                                        loading="lazy"
+                                    />
+                                    <label t-if="this.isEditable" class="btn btn-link btn-sm p-0 d-block" title="Upload a photo of the style">
+                                        <i class="oi" data-icon="upload"/>
+                                        <span class="ms-1">Upload</span>
+                                        <input
+                                            type="file"
+                                            class="d-none"
+                                            accept="image/*"
+                                            t-on-change="(ev) => this.onImageChange(style, ev)"
+                                        />
+                                    </label>
+                                </td>
+                                <td t-att-rowspan="blockRowCount" class="align-top">
+                                    <input
+                                        t-if="this.isEditable"
+                                        type="text"
+                                        class="o_input o_size_matrix_customer_code"
+                                        placeholder="Customer code"
+                                        t-att-value="this.getCustomerCode(style)"
+                                        t-on-change="(ev) => this.onCustomerCodeChange(style, ev)"
+                                    />
+                                    <span t-else="" t-out="this.getCustomerCode(style)"/>
+                                </td>
+                                <td t-att-rowspan="blockRowCount" class="align-top">
+                                    <input
+                                        t-if="this.isEditable"
+                                        type="text"
+                                        class="o_input o_size_matrix_hs_code"
+                                        placeholder="HS code"
+                                        t-att-value="this.getHsCode(style)"
+                                        t-on-change="(ev) => this.onHsCodeChange(style, ev)"
+                                    />
+                                    <span t-else="" t-out="this.getHsCode(style)"/>
+                                </td>
+                                <td colspan="2" rowspan="2"/>
+                                <td t-att-colspan="this.sizeColumnCount" class="o_size_matrix_scale">
+                                    <div class="d-flex flex-wrap align-items-center gap-1">
+                                        <span class="small fw-bold text-uppercase text-muted">Size</span>
+                                        <t t-if="this.isEditable">
+                                            <Dropdown>
+                                                <button type="button" class="btn btn-sm btn-light border py-0">
+                                                    <t t-if="style.scale" t-out="style.scale.name"/>
+                                                    <t t-else="">Pick a scale</t>
+                                                    <i class="oi ms-1" data-icon="arrow_drop_down"/>
+                                                </button>
+                                                <t t-set-slot="content">
+                                                    <DropdownItem
+                                                        t-foreach="this.matrix.scales"
+                                                        t-as="scale"
+                                                        t-key="scale.id"
+                                                        onSelected="() => this.onScaleSelected(style, scale)"
+                                                    >
+                                                        <t t-out="scale.name"/>
+                                                    </DropdownItem>
+                                                </t>
+                                            </Dropdown>
+                                            <t t-if="style.scale_sizes.length &gt; 1">
+                                                <span class="small text-muted">from</span>
+                                                <select
+                                                    class="o_input w-auto py-0"
+                                                    t-on-change="(ev) => this.onRangeChange(style, 'from', ev)"
+                                                >
+                                                    <option
+                                                        t-foreach="style.scale_sizes"
+                                                        t-as="size"
+                                                        t-key="size.id"
+                                                        t-att-value="size.id"
+                                                        t-att-selected="size.id === this.getRangeSizeId(style, 'from')"
+                                                        t-out="size.name"
+                                                    />
+                                                </select>
+                                                <span class="small text-muted">to</span>
+                                                <select
+                                                    class="o_input w-auto py-0"
+                                                    t-on-change="(ev) => this.onRangeChange(style, 'to', ev)"
+                                                >
+                                                    <option
+                                                        t-foreach="style.scale_sizes"
+                                                        t-as="size"
+                                                        t-key="size.id"
+                                                        t-att-value="size.id"
+                                                        t-att-selected="size.id === this.getRangeSizeId(style, 'to')"
+                                                        t-out="size.name"
+                                                    />
+                                                </select>
+                                                <Dropdown>
+                                                    <button type="button" class="btn btn-sm btn-light border py-0" title="Pick the sizes one by one">
+                                                        <i class="oi" data-icon="checklist"/>
+                                                    </button>
+                                                    <t t-set-slot="content">
+                                                        <DropdownItem closingMode="'none'" onSelected="() => this.selectAllSizes(style)">
+                                                            Select All
+                                                        </DropdownItem>
+                                                        <DropdownItem closingMode="'none'" onSelected="() => this.deselectAllSizes(style)">
+                                                            Deselect All
+                                                        </DropdownItem>
+                                                        <div class="dropdown-divider"/>
+                                                        <DropdownItem
+                                                            t-foreach="style.scale_sizes"
+                                                            t-as="size"
+                                                            t-key="size.id"
+                                                            closingMode="'none'"
+                                                            onSelected="() => this.toggleSize(style, size)"
+                                                        >
+                                                            <input
+                                                                type="checkbox"
+                                                                class="form-check-input me-2 pe-none"
+                                                                t-att-checked="this.isSizeSelected(style, size)"
+                                                            />
+                                                            <t t-out="size.name"/>
+                                                        </DropdownItem>
+                                                    </t>
+                                                </Dropdown>
+                                            </t>
+                                        </t>
+                                        <span t-elif="style.scale" class="badge rounded-pill text-bg-light border" t-out="style.scale.name"/>
+                                    </div>
+                                </td>
+                                <td t-att-colspan="this.summaryColumnCount" rowspan="2" class="small text-muted text-end">
+                                    <t t-out="this.getStyleSummary(style)"/>
+                                </td>
+                            </tr>
+                            <tr class="o_size_matrix_size_names">
+                                <th
+                                    t-foreach="style.sizes"
+                                    t-as="size"
+                                    t-key="size.id"
+                                    class="text-center o_size_matrix_size_name"
+                                    t-out="size.name"
+                                />
+                                <td t-foreach="this.getPaddingCells(style)" t-as="padding" t-key="padding" class="o_size_matrix_padding"/>
+                            </tr>
+                            <tr t-foreach="style.rows" t-as="row" t-key="row.key" class="o_size_matrix_row">
+                                <td class="o_size_matrix_composition">
+                                    <div class="d-flex flex-wrap gap-1">
+                                        <span
+                                            t-foreach="row.compositions"
+                                            t-as="composition"
+                                            t-key="composition.id"
+                                            class="badge rounded-pill text-bg-light border"
+                                        >
+                                            <t t-out="composition.name"/>
+                                            <a
+                                                t-if="this.isEditable"
+                                                href="#"
+                                                class="ms-1 text-reset"
+                                                title="Remove"
+                                                t-on-click.prevent="() => this.removeComposition(style, row, composition)"
+                                            ><i class="oi small" data-icon="close"/></a>
+                                        </span>
+                                    </div>
+                                    <Many2XAutocomplete
+                                        t-if="this.isEditable"
+                                        resModel="'product.attribute.value'"
+                                        fieldString.translate="Composition"
+                                        placeholder.translate="Add a composition..."
+                                        context="{ show_attribute: false }"
+                                        activeActions="this.getCompositionActiveActions()"
+                                        getDomain="() => this.getCompositionDomain(row)"
+                                        update="(records) => this.addCompositions(style, row, records)"
+                                        isToMany="true"
+                                        value="''"
+                                    />
+                                </td>
+                                <td class="o_size_matrix_color" t-out="row.color.name"/>
+                                <td t-foreach="row.cells" t-as="cell" t-key="cell.size_id" class="o_size_matrix_cell">
+                                    <input
+                                        t-if="this.isEditable"
+                                        type="text"
+                                        inputmode="decimal"
+                                        class="o_input text-end"
+                                        t-att-value="this.formatCellQuantity(cell.quantity)"
+                                        t-on-change="(ev) => this.onCellChange(style, row, cell, ev)"
+                                    />
+                                    <span t-elif="cell.quantity" t-out="this.formatQuantity(cell.quantity)"/>
+                                </td>
+                                <td t-foreach="this.getPaddingCells(style)" t-as="padding" t-key="padding" class="o_size_matrix_padding"/>
+                                <td class="text-end fw-bold">
+                                    <t t-if="row.quantity" t-out="this.formatQuantity(row.quantity)"/>
+                                </td>
+                                <td class="text-end o_size_matrix_price">
+                                    <input
+                                        t-if="this.isEditable and row.has_lines"
+                                        type="text"
+                                        inputmode="decimal"
+                                        class="o_input text-end"
+                                        t-att-value="this.formatPrice(row.price_unit)"
+                                        t-on-change="(ev) => this.onPriceChange(style, row, ev)"
+                                    />
+                                    <t t-elif="row.has_lines" t-out="this.formatPrice(row.price_unit)"/>
+                                </td>
+                                <td class="small" t-out="row.taxes or ''"/>
+                                <td class="text-end">
+                                    <t t-if="row.has_lines" t-out="this.formatAmount(row.amount)"/>
+                                </td>
+                                <td t-if="this.isEditable" class="o_size_matrix_actions text-end">
+                                    <button
+                                        type="button"
+                                        class="btn btn-link btn-sm p-0 text-danger"
+                                        title="Remove this color"
+                                        t-on-click="() => this.removeRow(style, row)"
+                                    >
+                                        <i class="oi" data-icon="delete"/>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr t-if="this.isEditable" class="o_size_matrix_add_row">
+                                <td colspan="2" class="o_size_matrix_add_color">
+                                    <Many2XAutocomplete
+                                        resModel="'product.attribute.value'"
+                                        fieldString.translate="Color"
+                                        placeholder.translate="+ Add a color"
+                                        context="{ show_attribute: false }"
+                                        activeActions="this.getColorActiveActions()"
+                                        getDomain="() => this.getColorDomain()"
+                                        update="(records) => this.addColors(style, records)"
+                                        quickCreate="(name) => this.quickCreateColor(style, name)"
+                                        isToMany="true"
+                                        value="''"
+                                    />
+                                </td>
+                                <td t-att-colspan="this.sizeColumnCount + this.summaryColumnCount"/>
+                            </tr>
+                        </tbody>
+                    </t>
+                    <tbody t-if="this.matrix.other_lines.length" class="o_size_matrix_other_lines">
+                        <tr class="o_size_matrix_style_header">
+                            <td t-att-colspan="this.columnCount">
+                                <strong>Other products</strong>
+                                <span class="ms-2 small text-muted">Edit them in Variant Detail.</span>
+                            </td>
+                        </tr>
+                        <tr t-foreach="this.matrix.other_lines" t-as="line" t-key="line_index">
+                            <td t-att-colspan="6 + this.sizeColumnCount" t-out="line.name"/>
+                            <td class="text-end fw-bold" t-out="this.formatQuantity(line.quantity)"/>
+                            <td class="text-end" t-out="this.formatPrice(line.price_unit)"/>
+                            <td class="small" t-out="line.taxes or ''"/>
+                            <td class="text-end" t-out="this.formatAmount(line.amount)"/>
+                            <td t-if="this.isEditable"/>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="d-flex align-items-start justify-content-between gap-3 mt-2">
+                <div class="d-flex flex-column gap-1">
+                    <button
+                        t-if="this.isEditable"
+                        type="button"
+                        class="btn btn-link p-0 text-start"
+                        t-on-click="() => this.onAddStyle()"
+                    >Add a style</button>
+                    <span t-if="this.matrix.has_sections_or_notes" class="small text-muted">
+                        Sections and notes are shown in Variant Detail.
+                    </span>
+                </div>
+                <div class="text-end">
+                    <span class="text-muted me-2">Total units</span>
+                    <strong t-out="this.formatQuantity(this.matrix.quantity)"/>
+                </div>
+            </div>
+        </div>
+    </t>
+
+</templates>

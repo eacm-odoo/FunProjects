@@ -1,9 +1,0 @@
-<odoo>
-    <menuitem
-        id="product_composition_menu"
-        action="product_composition_action"
-        parent="sale.product_menu_catalog"
-        groups="product.group_product_manager"
-        sequence="35"
-    />
-</odoo>

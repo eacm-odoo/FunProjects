@@ -1,0 +1,25 @@
+<odoo>
+    <!--
+        Customer invoices and vendor bills. Localizations derive their own document
+        from this one and patch the standard table: the lines of the matrix only
+        leave it, and it is kept (hidden when empty).
+    -->
+    <template id="report_invoice_document" inherit_id="account.report_invoice_document">
+        <xpath expr="//div[hasclass('invoice_main')]" position="attributes">
+            <attribute name="class" add="o_apparel_compact_document" separator=" "/>
+        </xpath>
+        <xpath expr="//t[@t-set='lines_to_report']" position="attributes">
+            <attribute name="t-value">o._get_move_lines_to_report() - o._get_size_matrix_report_lines()</attribute>
+        </xpath>
+        <xpath expr="//table[@name='invoice_line_table']/.." position="before">
+            <t t-call="apparel_size_matrix.size_matrix_table">
+                <t t-set="size_matrix" t-value="o._get_size_matrix_report()"/>
+                <t t-set="currency" t-value="o.currency_id"/>
+                <t t-set="show_prices" t-value="True"/>
+            </t>
+        </xpath>
+        <xpath expr="//table[@name='invoice_line_table']" position="attributes">
+            <attribute name="t-if">lines_to_report</attribute>
+        </xpath>
+    </template>
+</odoo>
